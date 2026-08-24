@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - FitZone Gym</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    
+    <style>
+        /* Typography */
+body {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: 900;
+    background: linear-gradient(45deg, #ff4444, #ff6b6b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.nav-link {
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.btn {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+footer h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+footer h3::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: #ff4444;
+    border-radius: 2px;
+}
+
+footer p, footer a {
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.5rem;
+    }
+}
+        :root {
+            --primary-color: #ff4444;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+        }
+
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .category-btn {
+            border: 2px solid var(--accent-color);
+            background-color: transparent;
+            color: var(--accent-color);
+            border-radius: 50px;
+            padding: 12px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .category-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: var(--accent-color);
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+
+        .category-btn:hover::before {
+            width: 100%;
+        }
+
+        .category-btn:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .category-btn.active {
+            background-color: var(--accent-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-color);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 1;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 1;
+            background-color: white;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .wishlist-btn:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .quick-view-btn {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent-color);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            width: auto;
+            min-width: 140px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 2px solid transparent;
+        }
+
+        .product-card:hover .quick-view-btn {
+            bottom: 20px;
+            opacity: 1;
+        }
+
+        .quick-view-btn:hover {
+            background-color: white;
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateX(-50%) translateY(-2px);
+            box-shadow: 0 6px 12px rgba(231, 76, 60, 0.2);
+        }
+
+        .hero-image {
+            transition: transform 0.3s ease;
+        }
+
+        .hero-image:hover {
+            transform: translateY(-10px);
+        }
+
+        @media (max-width: 991.98px) {
+            .col-lg-6:last-child {
+                margin-top: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .category-btn {
+                padding: 8px 20px;
+                font-size: 14px;
+            }
+            
+            .category-btn i {
+                font-size: 12px;
+            }
+        }
+
+        .cart-item img {
+            max-height: 80px;
+            object-fit: cover;
+        }
+
+        .cart-item .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .cart-item .btn-link {
+            text-decoration: none;
+        }
+
+        .cart-item {
+            transition: background-color 0.3s ease;
+        }
+
+        .cart-item:hover {
+            background-color: rgba(0,0,0,0.02);
+        }
+        /* Footer Styles */
+.social-links {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(45deg, #ff4444, #ff6b6b);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid transparent;
+}
+
+.social-icon:hover {
+    transform: translateY(-5px);
+    color: white;
+    text-decoration: none;
+    background: white;
+    border-color: #ff4444;
+}
+
+.social-icon:hover i {
+    color: #ff4444;
+}
+
+.social-icon i {
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.social-hover {
+    position: absolute;
+    background: rgba(255, 68, 68, 0.9);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.social-icon:hover .social-hover {
+    bottom: -40px;
+    opacity: 1;
+}
+
+footer .list-unstyled a {
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+footer .list-unstyled a:hover {
+    color: #ff4444 !important;
+    padding-left: 10px;
+}
+
+@media (max-width: 768px) {
+    .social-links {
+        justify-content: center;
+    }
+    
+    .social-hover {
+        display: none;
+    }
+}
+    </style>
+</head>
+<body>
+
+     <!-- Navbar -->
+     <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">FitZone</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="schedule.html">Schedule</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="membership.html">Membership</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="trainers.html">Trainers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>  
+
+    <!-- Shop Hero Section -->
+    <section class="py-5 bg-dark text-white position-relative mt-5">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">FitZone Shop</h1>
+                    <p class="lead mb-4">Discover premium fitness equipment, supplements, and accessories to enhance your workout experience. Quality products for quality results.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#products" class="btn btn-danger btn-lg px-4">Browse Products</a>
+                        <a href="#" class="btn btn-outline-light btn-lg px-4 position-relative" data-bs-toggle="modal" data-bs-target="#cartModal">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="badge rounded-pill bg-danger cart-badge">0</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-4">
+                        <div class="col-6">
+                            <img src="images/dumbbells.png" alt="Equipment" class="img-fluid rounded shadow-lg mb-4">
+                            <img src="images/whey-protein.png" alt="Supplements" class="img-fluid rounded shadow-lg">
+                        </div>
+                        <div class="col-6 pt-5">
+                            <img src="images/YogaMat.png" alt="Accessories" class="img-fluid rounded shadow-lg mb-4">
+                            <img src="images/predrink.png" alt="Pre-workout" class="img-fluid rounded shadow-lg">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="position-absolute bottom-0 start-0 w-100 overflow-hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" fill="#f8f9fa">
+                <path d="M0,288L48,272C96,256,192,224,288,197.3C384,171,480,149,576,165.3C672,181,768,235,864,250.7C960,267,1056,245,1152,224C1248,203,1344,181,1392,170.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Shop Categories -->
+    <section class="py-5" id="products">
+        <div class="container">
+            <!-- Category Filters -->
+            <div class="text-center mb-5">
+                <h2 class="mb-4">Our Products</h2>
+                <div class="d-flex justify-content-center flex-wrap gap-3">
+                    <button class="btn btn-lg category-btn active" data-category="all">
+                        <i class="fas fa-th-large me-2"></i>All Products
+                    </button>
+                    <button class="btn btn-lg category-btn" data-category="equipment">
+                        <i class="fas fa-dumbbell me-2"></i>Equipment
+                    </button>
+                    <button class="btn btn-lg category-btn" data-category="apparel">
+                        <i class="fas fa-tshirt me-2"></i>Apparel
+                    </button>
+                    <button class="btn btn-lg category-btn" data-category="supplements">
+                        <i class="fas fa-pills me-2"></i>Supplements
+                    </button>
+                    <button class="btn btn-lg category-btn" data-category="accessories">
+                        <i class="fas fa-shopping-bag me-2"></i>Accessories
+                    </button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="row g-4">
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section class="py-5 bg-light featured-collections">
+        <div class="container">
+            <h2 class="text-center mb-5">Featured Collections</h2>
+            <div class="row g-4">
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Benefits -->
+    <section class="py-5 shopping-benefits">
+        <div class="container">
+            <div class="row g-4">
+                
+            </div>
+        </div>
+    </section>
+
+   <!-- Footer -->
+<footer class="bg-dark text-white py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <h3>FitZone</h3>
+                <p>Your premier fitness destination for a healthier lifestyle.</p>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h3>Quick Links</h3>
+                <ul class="list-unstyled">
+                    <li><a href="about.html" class="text-white">About Us</a></li>
+                    <li><a href="schedule.html" class="text-white">Class Schedule</a></li>
+                    <li><a href="membership.html" class="text-white">Membership Plans</a></li>
+                    <li><a href="contact.html" class="text-white">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h3>Contact Info</h3>
+                <p>789 FitZone,<br>
+                    Ahmedabad, Gujarat 380015<br>
+                    Phone: (079) 123-4567<br>
+                    Email: info@fitzone.com</p>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#" class="social-icon" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        <span class="social-hover">Facebook</span>
+                    </a>
+                    <a href="#" class="social-icon" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                        <span class="social-hover">Instagram</span>
+                    </a>
+                    <a href="#" class="social-icon" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                        <span class="social-hover">LinkedIn</span>
+                    </a>
+                    <a href="#" class="social-icon" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span class="social-hover">WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mt-4">
+        <p class="mb-0">&copy; 2025 FitZone. All rights reserved.</p>
+    </div>
+</footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: "Premium Dumbbells Set",
+                category: "equipment",
+                price: 2500,
+                image: "images/dumbbells.png",
+                rating: 4.8,
+                reviews: 120,
+                isNew: true,
+                description: "Professional grade adjustable dumbbells perfect for home workouts."
+            },
+            {
+                id: 2,
+                name: "Performance Whey Protein",
+                category: "supplements",
+                price: 599,
+                image: "images/whey-protein.png",
+                rating: 4.9,
+                reviews: 250,
+                isNew: false,
+                description: "High-quality whey protein for muscle recovery and growth."
+            },
+            {
+                id: 3,
+                name: "Men's Training Shorts",
+                category: "apparel",
+                price: 699,
+                image: "images/shorts.png",
+                rating: 4.7,
+                reviews: 89,
+                isNew: true,
+                description: "Comfortable and breathable training shorts with moisture-wicking technology."
+            },
+            {
+                id: 4,
+                name: "Resistance Bands Set",
+                category: "accessories",
+                price: 299,
+                image: "images/product2.png",
+                rating: 4.6,
+                reviews: 156,
+                isNew: false,
+                description: "Complete set of resistance bands for versatile workouts."
+            },
+            {
+                id: 5,
+                name: "Yoga Mat Premium",
+                category: "accessories",
+                price: 459,
+                image: "images/YogaMat.png",
+                rating: 4.8,
+                reviews: 200,
+                isNew: false,
+                description: "Extra thick yoga mat with perfect grip and comfort."
+            },
+            {
+                id: 6,
+                name: "Pre-Workout Energy",
+                category: "supplements",
+                price: 599,
+                image: "images/predrink.png",
+                rating: 4.7,
+                reviews: 180,
+                isNew: true,
+                description: "Advanced pre-workout formula for maximum energy and focus."
+            },
+            {
+                id: 7,
+                name: "Jump Rope",
+                category: "equipment",
+                price: 599,
+                image: "images/JumpRope.png",
+                rating: 4.9,
+                reviews: 220,
+                isNew: false,
+                description: "Jump Rope for your home workouts."
+            },
+            {
+                id: 8,
+                name: "Multi-Vitamin",
+                category: "supplements",
+                price: 1999,
+                image: "images/multivitamin.png",
+                rating: 4.8,
+                reviews: 95,
+                isNew: false,
+                description: "Multi-Vitamin for your daily needs."
+            }
+        ];
+
+        // Collections Data
+        const collections = [
+            {
+                name: "Home Gym Essentials",
+                image: "images/homegym.png",
+                description: "Everything you need for a complete home workout"
+            },
+            {
+                name: "Cardio Equipment",
+                image: "images/cardioequ.png",
+                description: "Top-rated equipment for cardiovascular fitness"
+            },
+            {
+                name: "Wellness & Recovery",
+                image: "images/wellness.png",
+                description: "Products to help you recover and stay healthy"
+            }
+        ];
+
+        // Benefits Data
+        const benefits = [
+            {
+                icon: "fa-truck",
+                title: "Free Shipping",
+                description: "On orders over ₹100"
+            },
+            {
+                icon: "fa-undo",
+                title: "Easy Returns",
+                description: "30-day return policy"
+            },
+            {
+                icon: "fa-shield-alt",
+                title: "Secure Payment",
+                description: "100% secure checkout"
+            },
+            {
+                icon: "fa-headset",
+                title: "24/7 Support",
+                description: "Live chat and phone support"
+            }
+        ];
+
+        // Shopping Cart functionality
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let cartTotal = parseFloat(localStorage.getItem('cartTotal')) || 0;
+
+        function updateCartBadge() {
+            const badge = document.querySelector('.cart-badge');
+            badge.textContent = cart.length;
+        }
+
+        function updateCartDisplay() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartTotalElement = document.getElementById('cartTotalAmount');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="text-center text-muted">Your cart is empty</p>';
+                cartTotalElement.textContent = '0.00';
+                document.getElementById('checkoutBtn').style.display = 'none';
+                return;
+            }
+
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div class="cart-item border-bottom pb-3 mb-3">
+                    <div class="row align-items-center">
+                        <div class="col-3">
+                            <img src="${item.image}" class="img-fluid rounded" alt="${item.name}">
+                        </div>
+                        <div class="col-6">
+                            <h6 class="mb-0">${item.name}</h6>
+                            <p class="text-muted mb-0">₹${item.price} × ${item.quantity}</p>
+                        </div>
+                        <div class="col-3 text-end">
+                            <button class="btn btn-sm btn-outline-danger me-2" 
+                                    onclick="updateCartItemQuantity(${item.productId}, ${item.quantity - 1})">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" 
+                                    onclick="updateCartItemQuantity(${item.productId}, ${item.quantity + 1})">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button class="btn btn-sm btn-link text-danger" 
+                                    onclick="removeFromCart(${item.productId})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            cartTotalElement.textContent = cartTotal.toFixed(2);
+            document.getElementById('checkoutBtn').style.display = 'block';
+        }
+
+        function updateCartItemQuantity(productId, newQuantity) {
+            if (newQuantity < 1) {
+                removeFromCart(productId);
+                return;
+            }
+
+            const cartItem = cart.find(item => item.productId === productId);
+            if (cartItem) {
+                cartItem.quantity = newQuantity;
+                cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+                
+                // Update localStorage
+                localStorage.setItem('cart', JSON.stringify(cart));
+                localStorage.setItem('cartTotal', cartTotal.toString());
+                
+                updateCartDisplay();
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.productId !== productId);
+            cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            
+            // Update localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+            localStorage.setItem('cartTotal', cartTotal.toString());
+            
+            updateCartBadge();
+            updateCartDisplay();
+        }
+
+        function addToCart(productId, quantity = 1) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                const existingItem = cart.find(item => item.productId === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += quantity;
+                } else {
+                    cart.push({
+                        productId: productId,
+                        name: product.name,
+                        price: product.price,
+                        image: product.image,
+                        quantity: quantity
+                    });
+                }
+                
+                cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+                
+                // Store cart data in localStorage
+                localStorage.setItem('cart', JSON.stringify(cart));
+                localStorage.setItem('cartTotal', cartTotal.toString());
+                
+                updateCartBadge();
+                updateCartDisplay();
+            }
+        }
+
+        // Initialize products
+        function initializeProducts() {
+            const productsGrid = document.querySelector('.row.g-4');
+            productsGrid.innerHTML = products.map(product => createProductCard(product)).join('');
+        }
+
+        // Create product card HTML
+        function createProductCard(product) {
+            return `
+                <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="${product.category}">
+                    <div class="card product-card">
+                        <div class="position-relative">
+                            <img src="${product.image}" class="card-img-top product-image" alt="${product.name}">
+                            ${product.isNew ? '<span class="badge bg-danger product-badge">New</span>' : ''}
+                            <div class="wishlist-btn shadow-sm">
+                                <i class="far fa-heart"></i>
+                            </div>
+                            <div class="quick-view-btn" onclick="showQuickView(${product.id})">Quick View</div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title mb-2">${product.name}</h5>
+                            <p class="text-muted mb-2">${product.category}</p>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="h5 mb-0">₹${product.price}</span>
+                                <div class="d-flex gap-2">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <span>${product.rating} (${product.reviews})</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-danger w-100" onclick="addToCart(${product.id})">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize collections
+        function initializeCollections() {
+            const collectionsGrid = document.querySelector('.featured-collections .row');
+            collectionsGrid.innerHTML = collections.map(collection => `
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <img src="${collection.image}" class="card-img-top" alt="${collection.name}">
+                        <div class="card-body">
+                            <h3 class="h5">${collection.name}</h3>
+                            <p class="text-muted">${collection.description}</p>
+                            <a href="#" class="btn btn-outline-danger">Shop Collection</a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize benefits
+        function initializeBenefits() {
+            const benefitsGrid = document.querySelector('.shopping-benefits .row');
+            benefitsGrid.innerHTML = benefits.map(benefit => `
+                <div class="col-md-3">
+                    <div class="text-center">
+                        <i class="fas ${benefit.icon} fa-3x text-danger mb-3"></i>
+                        <h4 class="h5">${benefit.title}</h4>
+                        <p class="text-muted">${benefit.description}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Quick view functionality
+        function showQuickView(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                document.getElementById('modalProductImage').src = product.image;
+                document.getElementById('modalProductName').textContent = product.name;
+                document.getElementById('modalProductRating').textContent = product.rating;
+                document.getElementById('modalProductReviews').textContent = `(${product.reviews} reviews)`;
+                document.getElementById('modalProductPrice').textContent = `₹${product.price}`;
+                document.getElementById('modalProductDescription').textContent = product.description;
+                document.getElementById('productQuantity').value = '1';
+                
+                // Update the Add to Cart button
+                const addToCartBtn = document.querySelector('#quickViewModal .btn-danger');
+                addToCartBtn.onclick = () => {
+                    const quantity = parseInt(document.getElementById('productQuantity').value);
+                    addToCart(product.id, quantity);
+                    bootstrap.Modal.getInstance(document.getElementById('quickViewModal')).hide();
+                };
+                
+                new bootstrap.Modal(document.getElementById('quickViewModal')).show();
+            }
+        }
+
+        // Quantity update in quick view modal
+        function updateQuantity(change) {
+            const input = document.getElementById('productQuantity');
+            let value = parseInt(input.value) + change;
+            if (value < 1) value = 1;
+            if (value > 10) value = 10;
+            input.value = value;
+        }
+
+        // Category filter functionality
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const category = this.dataset.category;
+                
+                // Update active button
+                document.querySelector('.category-btn.active').classList.remove('active');
+                this.classList.add('active');
+                
+                // Filter products
+                document.querySelectorAll('.product-item').forEach(item => {
+                    if (category === 'all' || item.dataset.category === category) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Wishlist functionality
+        document.querySelectorAll('.wishlist-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const icon = this.querySelector('i');
+                icon.classList.toggle('far');
+                icon.classList.toggle('fas');
+                icon.classList.toggle('text-danger');
+            });
+        });
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeProducts();
+            initializeCollections();
+            initializeBenefits();
+            updateCartBadge();
+            updateCartDisplay();
+        });
+    </script>
+
+    <!-- Quick View Modal -->
+    <div class="modal fade" id="quickViewModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Product Quick View</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img id="modalProductImage" src="" class="img-fluid rounded" alt="Product">
+                        </div>
+                        <div class="col-md-6">
+                            <h3 id="modalProductName" class="mb-3"></h3>
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="me-3">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <span id="modalProductRating"></span>
+                                </div>
+                                <span class="text-muted" id="modalProductReviews"></span>
+                            </div>
+                            <h4 class="mb-3" id="modalProductPrice"></h4>
+                            <p class="text-muted mb-4" id="modalProductDescription"></p>
+                            <div class="mb-4">
+                                <label class="form-label">Quantity</label>
+                                <div class="input-group" style="width: 130px;">
+                                    <button class="btn btn-outline-secondary" type="button" onclick="updateQuantity(-1)">-</button>
+                                    <input type="text" class="form-control text-center" id="productQuantity" value="1">
+                                    <button class="btn btn-outline-secondary" type="button" onclick="updateQuantity(1)">+</button>
+                                </div>
+                            </div>
+                            <button class="btn btn-danger w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add this Cart Modal before the closing body tag -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Shopping Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cartItems">
+                        <!-- Cart items will be dynamically inserted here -->
+                    </div>
+                    <div class="text-end mt-3">
+                        <h4>Total: ₹<span id="cartTotalAmount">0.00</span></h4>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continue Shopping</button>
+                    <button type="button" id="checkoutBtn" class="btn btn-danger" onclick="window.location.href='checkout.html'">
+                        Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

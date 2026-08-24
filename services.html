@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - FitZone Gym</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+  
+    <style>
+        /* Typography */
+body {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: 900;
+    background: linear-gradient(45deg, #ff4444, #ff6b6b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.nav-link {
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.btn {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+footer h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+footer h3::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: #ff4444;
+    border-radius: 2px;
+}
+
+footer p, footer a {
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.5rem;
+    }
+}
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+
+        .program-card {
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .program-card img {
+            transition: transform 0.3s ease;
+        }
+
+        .program-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .additional-service {
+            transition: transform 0.3s ease;
+        }
+
+        .additional-service:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-features li {
+            font-size: 0.9rem;
+        }
+
+        .price-tag {
+            position: relative;
+            padding: 10px 0;
+        }
+
+        .price-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 1px;
+            background-color: #dee2e6;
+        }
+        /* Footer Styles */
+.social-links {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(45deg, #ff4444, #ff6b6b);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid transparent;
+}
+
+.social-icon:hover {
+    transform: translateY(-5px);
+    color: white;
+    text-decoration: none;
+    background: white;
+    border-color: #ff4444;
+}
+
+.social-icon:hover i {
+    color: #ff4444;
+}
+
+.social-icon i {
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.social-hover {
+    position: absolute;
+    background: rgba(255, 68, 68, 0.9);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.social-icon:hover .social-hover {
+    bottom: -40px;
+    opacity: 1;
+}
+
+footer .list-unstyled a {
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+footer .list-unstyled a:hover {
+    color: #ff4444 !important;
+    padding-left: 10px;
+}
+
+@media (max-width: 768px) {
+    .social-links {
+        justify-content: center;
+    }
+    
+    .social-hover {
+        display: none;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">FitZone</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="schedule.html">Schedule</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="membership.html">Membership</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="trainers.html">Trainers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Services Hero Section -->
+    <section class="bg-dark text-white py-5 mt-5">
+        <div class="container text-center py-5">
+            <h1 class="display-4">Our Services</h1>
+            <p class="lead">Comprehensive Fitness Solutions for Every Goal</p>
+        </div>
+    </section>
+
+    <!-- Main Services Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Personal Training -->
+                <div class="col-lg-4">
+                    <div class="card service-card h-100 border-0 shadow">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-dumbbell fa-3x text-danger mb-3"></i>
+                            <h3>Personal Training</h3>
+                            <p>One-on-one customized training sessions with certified professionals</p>
+                            <ul class="list-unstyled text-start mb-4">
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Personalized workout plans</li>
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Nutrition guidance</li>
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Progress tracking</li>
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Goal setting and accountability</li>
+                            </ul>
+                            <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#serviceModal">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group Classes -->
+                <div class="col-lg-4">
+                    <div class="card service-card h-100 border-0 shadow">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-users fa-3x text-danger mb-3"></i>
+                            <h3>Group Classes</h3>
+                            <p>High-energy group workouts for all fitness levels</p>
+                            <ul class="list-unstyled text-start mb-4">
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Various class types</li>
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Expert instruction</li>
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Motivating environment</li>
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Flexible scheduling</li>
+                            </ul>
+                            <a href="schedule.html" class="btn btn-danger">View Schedule</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nutrition Coaching -->
+                <div class="col-lg-4">
+                    <div class="card service-card h-100 border-0 shadow">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-apple-alt fa-3x text-danger mb-3"></i>
+                            <h3>Nutrition Coaching</h3>
+                            <p>Expert guidance for optimal nutrition and meal planning</p>
+                            <ul class="list-unstyled text-start mb-4">
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Customized meal plans</li>
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Dietary analysis</li>
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Supplement advice</li>
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Regular consultations</li>
+                            </ul>
+                            <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#nutritionModal">
+                                Get Started
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialized Programs -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Specialized Programs</h2>
+            <div class="row g-4">
+                <!-- Weight Loss Program -->
+                <div class="col-lg-4">
+                    <div class="card program-card border-0 shadow">
+                        <img src="images/weight_loss.png" class="card-img-top" alt="Weight Loss Program">
+                        <div class="card-body p-4">
+                            <h3 class="h4 text-center">Weight Loss Program</h3>
+                            <p>Comprehensive program combining exercise, nutrition, and lifestyle changes</p>
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>12-week structured program</li>
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Weekly check-ins</li>
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Body composition analysis</li>
+                            </ul>
+                            <div class="text-center">
+                                <p class="h5 text-danger mb-3">From ₹299/month</p>
+                                <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#programModal">
+                                    Join Program
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-lg-4">
+                    <div class="card program-card border-0 shadow">
+                        <img src="images/Strength-Building.png" class="card-img-top" alt="Strength Building">   
+                        <div class="card-body p-4">
+                            <h3 class="h4 text-center">Strength Building</h3>
+                            <p>Progressive training program for building muscle and strength</p>
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Customized workout plans</li>
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Form correction</li>
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Performance tracking</li>
+                            </ul>
+                            <div class="text-center">
+                                <p class="h5 text-danger mb-3">From ₹249/month</p>
+                                <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#programModal">
+                                    Join Program
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>   
+
+                <div class="col-lg-4">
+                    <div class="card program-card border-0 shadow">
+                        <img src="images/Senior-Fitness.png" class="card-img-top" alt="Senior Fitness">
+                        <div class="card-body p-4">
+                            <h3 class="h4 text-center">Senior Fitness</h3>
+                            <p>Safe and effective exercise programs for older adults</p>
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Low-impact exercises</li>
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Weekly check-ins</li>
+                                <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Body composition analysis</li>
+                            </ul>
+                            <div class="text-center">
+                                <p class="h5 text-danger mb-3">From ₹199/month</p>
+                                <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#programModal">
+                                    Join Program
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Inquiry Modal -->
+    <div class="modal fade" id="serviceModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Inquire About Our Services</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="serviceForm">
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Service Interest</label>
+                            <select class="form-select" required>
+                                <option value="">Select a service...</option>
+                                <option value="personal">Personal Training</option>
+                                <option value="group">Group Classes</option>
+                                <option value="nutrition">Nutrition Coaching</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" rows="3" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" form="serviceForm" class="btn btn-danger">Send Inquiry</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Services Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <h2 class="text-center mb-5">Additional Services</h2>
+            <div class="row g-4">
+                <!-- Fitness Assessment -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm service-card">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon mb-4">
+                                <i class="fas fa-heartbeat fa-3x text-danger"></i>
+                            </div>
+                            <h3 class="h4 mb-3">Fitness Assessment</h3>
+                            <p class="mb-4">Comprehensive evaluation of your current fitness level</p>
+                            <div class="service-features mb-4">
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Body composition analysis</li>
+                                    <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Strength testing</li>
+                                    <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Flexibility assessment</li>
+                                </ul>
+                            </div>
+                            <div class="price-tag mb-4">
+                                <span class="h3 text-danger">₹79</span>
+                                <span class="text-muted">/session</span>
+                            </div>
+                            <button class="btn btn-outline-danger w-100" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                Book Assessment
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sports Performance -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm service-card">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon mb-4">
+                                <i class="fas fa-running fa-3x text-danger"></i>
+                            </div>
+                            <h3 class="h4 mb-3">Sports Performance</h3>
+                            <p class="mb-4">Specialized training for athletes</p>
+                            <div class="service-features mb-4">
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Sport-specific training</li>
+                                    <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Performance analysis</li>
+                                    <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Injury prevention</li>
+                                </ul>
+                            </div>
+                            <div class="price-tag mb-4">
+                                <span class="h3 text-danger">₹89</span>
+                                <span class="text-muted">/session</span>
+                            </div>
+                            <button class="btn btn-outline-danger w-100" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                Start Training
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recovery Services -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm service-card">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon mb-4">
+                                <i class="fas fa-spa fa-3x text-danger"></i>
+                            </div>
+                            <h3 class="h4 mb-3">Recovery Services</h3>
+                            <p class="mb-4">Massage and recovery treatments</p>
+                            <div class="service-features mb-4">
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Sports massage</li>
+                                    <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Stretching sessions</li>
+                                    <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Recovery therapy</li>
+                                </ul>
+                            </div>
+                            <div class="price-tag mb-4">
+                                <span class="h3 text-danger">₹65</span>
+                                <span class="text-muted">/session</span>
+                            </div>
+                            <button class="btn btn-outline-danger w-100" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                Book Session
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Youth Programs -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm service-card">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon mb-4">
+                                <i class="fas fa-child fa-3x text-danger"></i>
+                            </div>
+                            <h3 class="h4 mb-3">Youth Programs</h3>
+                            <p class="mb-4">Fun and safe fitness for kids</p>
+                            <div class="service-features mb-4">
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Age-appropriate exercises</li>
+                                    <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Team activities</li>
+                                    <li class="mb-2"><i class="fas fa-check text-danger me-2"></i>Fitness education</li>
+                                </ul>
+                            </div>
+                            <div class="price-tag mb-4">
+                                <span class="h3 text-danger">₹149</span>
+                                <span class="text-muted">/month</span>
+                            </div>
+                            <button class="btn btn-outline-danger w-100" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Footer -->
+<footer class="bg-dark text-white py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <h3>FitZone</h3>
+                <p>Your premier fitness destination for a healthier lifestyle.</p>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h3>Quick Links</h3>
+                <ul class="list-unstyled">
+                    <li><a href="about.html" class="text-white">About Us</a></li>
+                    <li><a href="schedule.html" class="text-white">Class Schedule</a></li>
+                    <li><a href="membership.html" class="text-white">Membership Plans</a></li>
+                    <li><a href="contact.html" class="text-white">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h3>Contact Info</h3>
+                <p>789 FitZone,<br>
+                    Ahmedabad, Gujarat 380015<br>
+                    Phone: (079) 123-4567<br>
+                    Email: info@fitzone.com</p>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#" class="social-icon" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        <span class="social-hover">Facebook</span>
+                    </a>
+                    <a href="#" class="social-icon" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                        <span class="social-hover">Instagram</span>
+                    </a>
+                    <a href="#" class="social-icon" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                        <span class="social-hover">LinkedIn</span>
+                    </a>
+                    <a href="#" class="social-icon" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span class="social-hover">WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mt-4">
+        <p class="mb-0">&copy; 2025 FitZone. All rights reserved.</p>
+    </div>
+</footer>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    
+    <script>
+        // Form submission handling
+        document.getElementById('serviceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your inquiry! We will contact you shortly.');
+            bootstrap.Modal.getInstance(document.getElementById('serviceModal')).hide();
+        });
+    </script>
+</body>
+</html> 

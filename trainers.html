@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Trainers - FitZone Gym</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+
+    <style>
+        /* Typography */
+body {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: 900;
+    background: linear-gradient(45deg, #ff4444, #ff6b6b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.nav-link {
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.btn {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+footer h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+footer h3::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: #ff4444;
+    border-radius: 2px;
+}
+
+footer p, footer a {
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.5rem;
+    }
+}
+        .trainer-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .trainer-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .trainer-social {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            background: rgba(220,53,69,0.9);
+            padding: 1rem;
+            transition: bottom 0.3s ease;
+        }
+
+        .trainer-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trainer-card:hover .trainer-social {
+            bottom: 0;
+        }
+
+        .booking-card {
+            transition: transform 0.3s ease;
+        }
+
+        .booking-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .booking-card.featured {
+            border: 2px solid #dc3545;
+            transform: scale(1.05);
+        }
+
+        .testimonial-card {
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            padding: 20px;
+        }
+
+        .carousel-indicators {
+            margin-bottom: 0;
+        }
+
+        .carousel-indicators button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(45deg, #ff4444, #ff6b6b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px);
+            color: white;
+            text-decoration: none;
+            background: white;
+            border-color: #ff4444;
+        }
+
+        .social-icon:hover i {
+            color: #ff4444;
+        }
+
+        .social-icon i {
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .social-hover {
+            position: absolute;
+            background: rgba(255, 68, 68, 0.9);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .social-icon:hover .social-hover {
+            bottom: -40px;
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .social-links {
+                justify-content: center;
+            }
+            
+            .social-hover {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">FitZone</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="schedule.html">Schedule</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="membership.html">Membership</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="trainers.html">Trainers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Trainers Hero Section -->
+    <section class="bg-dark text-white py-5 mt-5">
+        <div class="container text-center py-5">
+            <h1 class="display-4">Our Expert Trainers</h1>
+            <p class="lead">Meet the Team Dedicated to Your Success</p>
+        </div>
+    </section>
+
+    <!-- Trainers Grid Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Trainer 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card trainer-card border-0 shadow">
+                        <div class="trainer-image">
+                            <img src="images/trainer1.png" class="card-img-top" alt="Aarav Sharma">
+                            <div class="trainer-social d-flex justify-content-center gap-3">
+                                <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="text-white"><i class="fab fa-facebook"></i></a>
+                                <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <h3 class="h4">Aarav Sharma</h3>
+                            <span class="text-danger d-block mb-3">Head Trainer</span>
+                            <p>Specializing in strength training and nutrition</p>
+                            <div class="d-flex gap-2 flex-wrap justify-content-center mb-3">
+                                <span class="badge bg-light text-dark">Strength Training</span>
+                                <span class="badge bg-light text-dark">Nutrition</span>
+                                <span class="badge bg-light text-dark">Weight Loss</span>
+                            </div>
+                            <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                Book a Session
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card trainer-card border-0 shadow">
+                        <div class="trainer-image">
+                            <img src="images/trainer2.png" class="card-img-top" alt="Meera Iyer">
+                            <div class="trainer-social d-flex justify-content-center gap-3">
+                                <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="text-white"><i class="fab fa-facebook"></i></a>
+                                <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <h3 class="h4">Meera Iyer</h3>
+                            <span class="text-danger d-block mb-3">Yoga Specialist</span>
+                            <p>Expert in yoga and mindfulness training</p>
+                            <div class="d-flex gap-2 flex-wrap justify-content-center mb-3">
+                                <span class="badge bg-light text-dark">Yoga</span>
+                                <span class="badge bg-light text-dark">Meditation</span>
+                                <span class="badge bg-light text-dark">Flexibility</span>
+                            </div>
+                            <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                Book a Session
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card trainer-card border-0 shadow">
+                        <div class="trainer-image">
+                            <img src="images/trainer3.png" class="card-img-top" alt="Rohan Shetty">
+                            <div class="trainer-social d-flex justify-content-center gap-3">
+                                <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="text-white"><i class="fab fa-facebook"></i></a>
+                                <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <h3 class="h4">Rohan Shetty</h3>
+                            <span class="text-danger d-block mb-3">CrossFit Trainer</span>
+                            <p>Specializing in high-intensity interval training</p>
+                            <div class="d-flex gap-2 flex-wrap justify-content-center mb-3">
+                                <span class="badge bg-light text-dark">CrossFit</span>
+                                <span class="badge bg-light text-dark">HIIT</span>
+                                <span class="badge bg-light text-dark">Conditioning</span>
+                            </div>
+                            <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                Book a Session
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+               
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainer Booking Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Personal Training Sessions</h2>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="card booking-card h-100 border-0 shadow">
+                        <div class="card-body text-center p-4">
+                            <h3>Single Session</h3>
+                            <p class="display-4 text-danger my-3">₹650</p>
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-2">One-on-one training</li>
+                                <li class="mb-2">Personalized workout plan</li>
+                                <li class="mb-2">Fitness assessment</li>
+                            </ul>
+                            <button class="btn btn-outline-danger w-100" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                <div class="card booking-card h-100 border-0 shadow">
+                    <div class="card-body text-center p-4">
+                        <h3>5 Sessions Pack</h3>
+                        <p class="display-4 text-danger my-3">₹2990</p>
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2">All single session benefit</li>
+                            <li class="mb-2">Progress tracking</li>
+                            <li class="mb-2">Nutrition guidance</li>
+                        </ul>
+                        <button class="btn btn-outline-danger w-100" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card booking-card h-100 border-0 shadow">
+                    <div class="card-body text-center p-4">
+                        <h3>10 Sessions Pack</h3>
+                        <p class="display-4 text-danger my-3">₹5490</p>
+                        
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2">All 5-session benefits</li>
+                            <li class="mb-2">Monthly reassessment</li>
+                            <li class="mb-2">Priority scheduling</li>
+                        </ul>
+                        <button class="btn btn-outline-danger w-100" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Book a Training Session</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="bookingForm">
+                        <div class="mb-3">
+                            <label class="form-label">Select Trainer</label>
+                            <select class="form-select" required>
+                                <option value="">Choose a trainer...</option>
+                                <option value="aarav">Aarav Sharma</option>
+                                <option value="meera">Meera Iyer</option>
+                                <option value="rohan">Rohan Shetty</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Select Package</label>
+                            <select class="form-select" required>
+                                <option value="">Choose a package...</option>
+                                <option value="single">Single Session (₹650)</option>
+                                <option value="five">5 Sessions Pack (₹2990)</option>
+                                <option value="ten">10 Sessions Pack (₹5490)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Preferred Date</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Preferred Time</label>
+                            <input type="time" class="form-control" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" form="bookingForm" class="btn btn-danger">Book Session</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Testimonials Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Client Success Stories</h2>
+            
+            <!-- Testimonials Carousel -->
+            <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+
+                    <div class="carousel-item active">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card testimonial-card h-100 border-0 shadow-sm">
+                                    <div class="card-body p-4">
+                                        <div class="d-flex justify-content-center mb-4">
+                                            <img src="images/client1.png" alt="Aryan Mehta" 
+                                                 class="rounded-circle" style="width: 100px; height: 100px; object-fit: cover;">
+                                        </div>
+                                        <div class="text-center mb-4">
+                                            <h4 class="mb-1">Aryan Mehta</h4>
+                                            <p class="text-danger mb-0">Lost 30 lbs in 6 months</p>
+                                        </div>
+                                        <div class="text-center mb-4">
+                                            <i class="fas fa-quote-left fa-2x text-danger opacity-25"></i>
+                                        </div>
+                                        <p class="text-center mb-0">
+                                            "Working with Aarav has completely transformed my approach to fitness. 
+                                            His expertise and dedication are unmatched!"
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card testimonial-card h-100 border-0 shadow-sm">
+                                    <div class="card-body p-4">
+                                        <div class="d-flex justify-content-center mb-4">
+                                            <img src="images/client2.png" alt="Riya Sharma" 
+                                                 class="rounded-circle" style="width: 100px; height: 100px; object-fit: cover;">
+                                        </div>
+                                        <div class="text-center mb-4">
+                                            <h4 class="mb-1">Riya Sharma</h4>
+                                            <p class="text-danger mb-0">Gained 10 lbs of muscle in 4 months</p>
+                                        </div>
+                                        <div class="text-center mb-4">
+                                            <i class="fas fa-quote-left fa-2x text-danger opacity-25"></i>
+                                        </div>
+                                        <p class="text-center mb-0">
+                                            "I never thought I could achieve my fitness goals, but with FitZone Gym's support, 
+                                            I'm in the best shape of my life!"
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Second Slide - 2 testimonials -->
+                    <div class="carousel-item">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card testimonial-card h-100 border-0 shadow-sm">
+                                    <div class="card-body p-4">
+                                        <div class="d-flex justify-content-center mb-4">
+                                            <img src="images/client3.png" alt="Vikram Patel" 
+                                                 class="rounded-circle" style="width: 100px; height: 100px; object-fit: cover;">
+                                        </div>
+                                        <div class="text-center mb-4">
+                                            <h4 class="mb-1">Vikram Patel</h4>
+                                            <p class="text-danger mb-0">Increased endurance & strength</p>
+                                        </div>
+                                        <div class="text-center mb-4">
+                                            <i class="fas fa-quote-left fa-2x text-danger opacity-25"></i>
+                                        </div>
+                                        <p class="text-center mb-0">
+                                            "The trainers are incredibly supportive and knowledgeable. 
+                                            I feel stronger and more confident than ever before!"
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card testimonial-card h-100 border-0 shadow-sm">
+                                    <div class="card-body p-4">
+                                        <div class="d-flex justify-content-center mb-4">
+                                            <img src="images/client2.png" alt="Priya Kapoor" 
+                                                 class="rounded-circle" style="width: 100px; height: 100px; object-fit: cover;">
+                                        </div>
+                                        <div class="text-center mb-4">
+                                            <h4 class="mb-1">Priya Kapoor</h4>
+                                            <p class="text-danger mb-0">Improved flexibility & lost 15 lbs</p>
+                                        </div>
+                                        <div class="text-center mb-4">
+                                            <i class="fas fa-quote-left fa-2x text-danger opacity-25"></i>
+                                        </div>
+                                        <p class="text-center mb-0">
+                                            "Joining this gym was the best decision I've made for my health. 
+                                            The atmosphere is motivating, and the trainers are amazing!"
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Third Slide - 2 testimonials -->
+                    <div class="carousel-item">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card testimonial-card h-100 border-0 shadow-sm">
+                                    <div class="card-body p-4">
+                                        <div class="d-flex justify-content-center mb-4">
+                                            <img src="images/client3.png" alt="Rohan Verma" 
+                                                 class="rounded-circle" style="width: 100px; height: 100px; object-fit: cover;">
+                                        </div>
+                                        <div class="text-center mb-4">
+                                            <h4 class="mb-1">Rohan Verma</h4>
+                                            <p class="text-danger mb-0">Transformed body & mindset</p>
+                                        </div>
+                                        <div class="text-center mb-4">
+                                            <i class="fas fa-quote-left fa-2x text-danger opacity-25"></i>
+                                        </div>
+                                        <p class="text-center mb-0">
+                                            "I was struggling with my fitness journey, but the personal trainers here 
+                                            helped me push beyond my limits!"
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card testimonial-card h-100 border-0 shadow-sm">
+                                    <div class="card-body p-4">
+                                        <div class="d-flex justify-content-center mb-4">
+                                            <img src="images/client1.png" alt="Ananya Reddy" 
+                                                 class="rounded-circle" style="width: 100px; height: 100px; object-fit: cover;">
+                                        </div>
+                                        <div class="text-center mb-4">
+                                            <h4 class="mb-1">Ananya Reddy</h4>
+                                            <p class="text-danger mb-0">Achieved fitness goals in 8 months</p>
+                                        </div>
+                                        <div class="text-center mb-4">
+                                            <i class="fas fa-quote-left fa-2x text-danger opacity-25"></i>
+                                        </div>
+                                        <p class="text-center mb-0">
+                                            "The personalized attention and structured programs have helped me achieve 
+                                            what I thought was impossible!"
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Controls -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon bg-danger rounded-circle" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon bg-danger rounded-circle" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+
+                <!-- Carousel Indicators -->
+                <div class="carousel-indicators position-relative mt-4">
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active bg-danger" aria-current="true"></button>
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1" class="bg-danger"></button>
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2" class="bg-danger"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Footer -->
+<footer class="bg-dark text-white py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <h3>FitZone</h3>
+                <p>Your premier fitness destination for a healthier lifestyle.</p>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h3>Quick Links</h3>
+                <ul class="list-unstyled">
+                    <li><a href="about.html" class="text-white">About Us</a></li>
+                    <li><a href="schedule.html" class="text-white">Class Schedule</a></li>
+                    <li><a href="membership.html" class="text-white">Membership Plans</a></li>
+                    <li><a href="contact.html" class="text-white">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h3>Contact Info</h3>
+                <p>789 FitZone,<br>
+                    Ahmedabad, Gujarat 380015<br>
+                    Phone: (079) 123-4567<br>
+                    Email: info@fitzone.com</p>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#" class="social-icon" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        <span class="social-hover">Facebook</span>
+                    </a>
+                    <a href="#" class="social-icon" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                        <span class="social-hover">Instagram</span>
+                    </a>
+                    <a href="#" class="social-icon" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                        <span class="social-hover">LinkedIn</span>
+                    </a>
+                    <a href="#" class="social-icon" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span class="social-hover">WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mt-4">
+        <p class="mb-0">&copy; 2025 FitZone. All rights reserved.</p>
+    </div>
+</footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    
+    <script>
+        // Form submission handling
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            alert('Booking submitted successfully! We will contact you shortly.');
+            bootstrap.Modal.getInstance(document.getElementById('bookingModal')).hide();
+        });
+
+        // Initialize the carousel with a 5-second interval
+        const testimonialCarousel = new bootstrap.Carousel(document.getElementById('testimonialCarousel'), {
+            interval: 5000
+        });
+    </script>
+</body>
+</html> 

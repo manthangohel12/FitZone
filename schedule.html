@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Schedule - FitZone Gym</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Typography */
+body {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: 900;
+    background: linear-gradient(45deg, #ff4444, #ff6b6b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.nav-link {
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.btn {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+footer h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+footer h3::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: #ff4444;
+    border-radius: 2px;
+}
+
+footer p, footer a {
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.5rem;
+    }
+}
+        .schedule-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .schedule-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+
+        .class-type-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        .schedule-time {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .trainer-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .filter-btn.active {
+            background-color: #dc3545 !important;
+            color: white !important;
+            border-color: #dc3545 !important;
+        }
+
+        .class-card {
+            transition: transform 0.3s ease;
+        }
+
+        .class-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+
+        .text-danger {
+            color: #ff4444 !important;
+        }
+
+        .card {
+            overflow: hidden;
+        }
+        /* Footer Styles */
+.social-links {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(45deg, #ff4444, #ff6b6b);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid transparent;
+}
+
+.social-icon:hover {
+    transform: translateY(-5px);
+    color: white;
+    text-decoration: none;
+    background: white;
+    border-color: #ff4444;
+}
+
+.social-icon:hover i {
+    color: #ff4444;
+}
+
+.social-icon i {
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.social-hover {
+    position: absolute;
+    background: rgba(255, 68, 68, 0.9);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.social-icon:hover .social-hover {
+    bottom: -40px;
+    opacity: 1;
+}
+
+footer .list-unstyled a {
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+footer .list-unstyled a:hover {
+    color: #ff4444 !important;
+    padding-left: 10px;
+}
+
+@media (max-width: 768px) {
+    .social-links {
+        justify-content: center;
+    }
+    
+    .social-hover {
+        display: none;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header>
+        <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">FitZone</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="schedule.html">Schedule</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="membership.html">Membership</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="trainers.html">Trainers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    </header>
+
+    <!-- Schedule Hero Section -->
+    <section class="bg-dark text-white py-5 mt-5">
+        <div class="container text-center py-5">
+            <h1 class="display-4">Class Schedule</h1>
+            <p class="lead">Find the Perfect Class for Your Fitness Journey</p>
+        </div>
+    </section>
+
+    <!-- Schedule Filter Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title mb-4">Filter Classes</h5>
+                            
+                            <!-- Class Type Filter -->
+                            <div class="mb-4">
+                                <label class="form-label">Class Type</label>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button class="btn btn-outline-danger filter-btn active" data-filter="all">All</button>
+                                    <button class="btn btn-outline-danger filter-btn" data-filter="yoga">Yoga</button>
+                                    <button class="btn btn-outline-danger filter-btn" data-filter="cardio">Cardio</button>
+                                    <button class="btn btn-outline-danger filter-btn" data-filter="strength">Strength</button>
+                                </div>
+                            </div>
+
+                            <!-- Instructor Filter -->
+                            <div class="mb-4">
+                                <label class="form-label">Instructor</label>
+                                <select class="form-select" id="instructorFilter">
+                                    <option value="all">All Instructors</option>
+                                    <option value="aarav">Aarav Sharma</option>
+                                    <option value="meera">Meera Iyer</option>
+                                    <option value="rohan">Rohan Shetty</option>
+                                </select>
+                            </div>
+
+                            <!-- Time Filter -->
+                            <div class="mb-4">
+                                <label class="form-label">Time of Day</label>
+                                <select class="form-select" id="timeFilter">
+                                    <option value="all">All Times</option>
+                                    <option value="morning">Morning (6AM - 12PM)</option>
+                                    <option value="afternoon">Afternoon (12PM - 5PM)</option>
+                                    <option value="evening">Evening (5PM - 10PM)</option>
+                                </select>
+                            </div>
+
+                            <!-- Difficulty Level -->
+                            <div class="mb-4">
+                                <label class="form-label">Difficulty Level</label>
+                                <select class="form-select" id="levelFilter">
+                                    <option value="all">All Levels</option>
+                                    <option value="beginner">Beginner</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="advanced">Advanced</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-9">
+                    <div class="row g-4" id="scheduleGrid">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Class Information Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-6 fw-bold">Class Descriptions</h2>
+                <p class="text-muted">Learn more about our diverse range of fitness classes</p>
+            </div>
+            <div class="row g-4">
+                <!-- Yoga Flow -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm rounded-3 hover-lift">
+                        <div class="card-body p-4">
+                            <div class="text-danger mb-4">
+                                <i class="fas fa-spa fa-2x"></i>
+                            </div>
+                            <h3 class="h4 mb-3">Yoga Flow</h3>
+                            <div class="d-flex gap-4 mb-4">
+                                <span class="text-muted">
+                                    <i class="fas fa-clock me-2"></i>60 minutes
+                                </span>
+                                <span class="text-muted">
+                                    <i class="fas fa-dumbbell me-2"></i>Beginner Friendly
+                                </span>
+                            </div>
+                            <p class="text-muted mb-0">A gentle flow combining breath and movement to improve flexibility and reduce stress.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HIIT Training -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm rounded-3 hover-lift">
+                        <div class="card-body p-4">
+                            <div class="text-danger mb-4">
+                                <i class="fas fa-running fa-2x"></i>
+                            </div>
+                            <h3 class="h4 mb-3">HIIT Training</h3>
+                            <div class="d-flex gap-4 mb-4">
+                                <span class="text-muted">
+                                    <i class="fas fa-clock me-2"></i>45 minutes
+                                </span>
+                                <span class="text-muted">
+                                    <i class="fas fa-dumbbell me-2"></i>Intermediate
+                                </span>
+                            </div>
+                            <p class="text-muted mb-0">High-intensity interval training to boost metabolism and improve cardiovascular fitness.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strength & Conditioning -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm rounded-3 hover-lift">
+                        <div class="card-body p-4">
+                            <div class="text-danger mb-4">
+                                <i class="fas fa-dumbbell fa-2x"></i>
+                            </div>
+                            <h3 class="h4 mb-3">Strength & Conditioning</h3>
+                            <div class="d-flex gap-4 mb-4">
+                                <span class="text-muted">
+                                    <i class="fas fa-clock me-2"></i>50 minutes
+                                </span>
+                                <span class="text-muted">
+                                    <i class="fas fa-dumbbell me-2"></i>All Levels
+                                </span>
+                            </div>
+                            <p class="text-muted mb-0">Build strength and endurance through progressive resistance training.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Information -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-6 fw-bold">How to Book a Class</h2>
+                <p class="text-muted">Follow these simple steps to get started</p>
+            </div>
+            <div class="row g-4">
+                <!-- Step 1 -->
+                <div class="col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-3 text-center hover-lift">
+                        <div class="card-body p-4">
+                            <div class="text-danger mb-4">
+                                <i class="fas fa-user-plus fa-3x"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-3">1. Sign Up</h3>
+                            <p class="text-muted mb-0">Create your account or log in to your existing membership</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-3 text-center hover-lift">
+                        <div class="card-body p-4">
+                            <div class="text-danger mb-4">
+                                <i class="fas fa-calendar-check fa-3x"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-3">2. Choose Your Class</h3>
+                            <p class="text-muted mb-0">Browse the schedule and select your preferred class</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-3 text-center hover-lift">
+                        <div class="card-body p-4">
+                            <div class="text-danger mb-4">
+                                <i class="fas fa-check-circle fa-3x"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-3">3. Confirm Booking</h3>
+                            <p class="text-muted mb-0">Reserve your spot and receive confirmation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Class Booking Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Book a Class</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="bookingForm">
+                        <div class="mb-3">
+                            <label class="form-label">Selected Class</label>
+                            <input type="text" class="form-control" id="selectedClass" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" form="bookingForm" class="btn btn-danger">Book Class</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <!-- Footer -->
+<footer class="bg-dark text-white py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <h3>FitZone</h3>
+                <p>Your premier fitness destination for a healthier lifestyle.</p>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h3>Quick Links</h3>
+                <ul class="list-unstyled">
+                    <li><a href="about.html" class="text-white">About Us</a></li>
+                    <li><a href="schedule.html" class="text-white">Class Schedule</a></li>
+                    <li><a href="membership.html" class="text-white">Membership Plans</a></li>
+                    <li><a href="contact.html" class="text-white">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h3>Contact Info</h3>
+                <p>789 FitZone,<br>
+                    Ahmedabad, Gujarat 380015<br>
+                    Phone: (079) 123-4567<br>
+                    Email: info@fitzone.com</p>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#" class="social-icon" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        <span class="social-hover">Facebook</span>
+                    </a>
+                    <a href="#" class="social-icon" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                        <span class="social-hover">Instagram</span>
+                    </a>
+                    <a href="#" class="social-icon" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                        <span class="social-hover">LinkedIn</span>
+                    </a>
+                    <a href="#" class="social-icon" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span class="social-hover">WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mt-4">
+        <p class="mb-0">&copy; 2025 FitZone. All rights reserved.</p>
+    </div>
+</footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Replace the existing scheduleData with this:
+        const scheduleData = [
+            {
+                id: 1,
+                className: "Morning Yoga",
+                type: "yoga",
+                instructor: "Meera Iyer",
+                time: "06:00 AM",
+                duration: "60 min",
+                level: "beginner",
+                capacity: "15/20",
+                image: "images/trainer2.png",
+                description: "Start your day with energizing yoga poses and meditation"
+            },
+            {
+                id: 2,
+                className: "HIIT Training",
+                type: "cardio",
+                instructor: "Aarav Sharma",
+                time: "07:30 AM",
+                duration: "45 min",
+                level: "advanced",
+                capacity: "12/15",
+                image: "images/trainer1.png",
+                description: "High-intensity interval training for maximum calorie burn"
+            },
+            {
+                id: 3,
+                className: "Power Lifting",
+                type: "strength",
+                instructor: "Rohan Shetty",
+                time: "09:00 AM",
+                duration: "75 min",
+                level: "intermediate",
+                capacity: "8/10",
+                image: "images/trainer3.png",
+                description: "Build strength with professional powerlifting techniques"
+            },
+            {
+                id: 4,
+                className: "Pilates",
+                type: "yoga",
+                instructor: "Meera Iyer",
+                time: "10:30 AM",
+                duration: "60 min",
+                level: "beginner",
+                capacity: "18/20",
+                image: "images/trainer2.png",
+                description: "Core strengthening and flexibility training"
+            },
+           
+        ];
+
+        
+        function createScheduleCard(classData) {
+            return `
+                <div class="col-md-6 schedule-item" 
+                     data-type="${classData.type}" 
+                     data-instructor="${classData.instructor}"
+                     data-level="${classData.level}">
+                    <div class="card schedule-card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <span class="badge bg-danger class-type-badge">${classData.type}</span>
+                            <h5 class="card-title mb-3">${classData.className}</h5>
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="${classData.image}" alt="${classData.instructor}" class="trainer-avatar me-2">
+                                <span>${classData.instructor}</span>
+                            </div>
+                            <p class="text-muted mb-3">${classData.description}</p>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="schedule-time">${classData.time}</span>
+                                <span class="text-muted">${classData.duration}</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge bg-light text-dark">${classData.level}</span>
+                                <span class="text-muted">Capacity: ${classData.capacity}</span>
+                            </div>
+                            <button class="btn btn-danger w-100" onclick="bookClass('${classData.className}', '${classData.time}', '${classData.instructor}')">
+                                Book Class
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize schedule
+        function initializeSchedule() {
+            const scheduleGrid = document.getElementById('scheduleGrid');
+            scheduleGrid.innerHTML = scheduleData.map(createScheduleCard).join('');
+        }
+
+        
+        function bookClass(className, time, instructor) {
+            const selectedClassInfo = `${className} at ${time} with ${instructor}`;
+            document.getElementById('selectedClass').value = selectedClassInfo;
+            new bootstrap.Modal(document.getElementById('bookingModal')).show();
+        }
+
+        // Add time filter functionality:
+        function getTimeOfDay(time) {
+            const hour = parseInt(time.split(':')[0]);
+            if (hour >= 6 && hour < 12) return 'morning';
+            if (hour >= 12 && hour < 17) return 'afternoon';
+            return 'evening';
+        }
+
+        // Update the filter functionality:
+        function filterSchedule() {
+            const type = document.querySelector('.filter-btn.active').dataset.filter;
+            const instructor = document.getElementById('instructorFilter').value;
+            const timeOfDay = document.getElementById('timeFilter').value;
+            const level = document.getElementById('levelFilter').value;
+
+            document.querySelectorAll('.schedule-item').forEach(item => {
+                const matchesType = type === 'all' || item.dataset.type === type;
+                const matchesInstructor = instructor === 'all' || item.dataset.instructor === instructor;
+                const matchesLevel = level === 'all' || item.dataset.level === level;
+                const matchesTime = timeOfDay === 'all' || getTimeOfDay(item.querySelector('.schedule-time').textContent) === timeOfDay;
+
+                item.style.display = (matchesType && matchesInstructor && matchesLevel && matchesTime) ? 'block' : 'none';
+            });
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeSchedule();
+
+            // Filter button clicks
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelector('.filter-btn.active').classList.remove('active');
+                    e.target.classList.add('active');
+                    filterSchedule();
+                });
+            });
+
+            // Filter select changes
+            ['instructorFilter', 'timeFilter', 'levelFilter'].forEach(id => {
+                document.getElementById(id).addEventListener('change', filterSchedule);
+            });
+
+            // Form submission
+            document.getElementById('bookingForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Class booked successfully!');
+                bootstrap.Modal.getInstance(document.getElementById('bookingModal')).hide();
+            });
+        });
+    </script>
+</body>
+
+</html>

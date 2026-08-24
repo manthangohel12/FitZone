@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - FitLife Gym</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Typography */
+body {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: 900;
+    background: linear-gradient(45deg, #ff4444, #ff6b6b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.nav-link {
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.btn {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+footer h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+footer h3::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: #ff4444;
+    border-radius: 2px;
+}
+
+footer p, footer a {
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.5rem;
+    }
+}
+        .story-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .story-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .value-card {
+            transition: transform 0.3s ease;
+            border: none;
+            border-radius: 15px;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #ff4444, #e74c3c);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .facility-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .facility-card img {
+            transition: transform 0.3s ease;
+        }
+
+        .facility-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .stat-card {
+            background: linear-gradient(45deg, #ff4444, #e74c3c);
+            color: white;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        /* Footer Styles */
+.social-links {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(45deg, #ff4444, #ff6b6b);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid transparent;
+}
+
+.social-icon:hover {
+    transform: translateY(-5px);
+    color: white;
+    text-decoration: none;
+    background: white;
+    border-color: #ff4444;
+}
+
+.social-icon:hover i {
+    color: #ff4444;
+}
+
+.social-icon i {
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.social-hover {
+    position: absolute;
+    background: rgba(255, 68, 68, 0.9);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.social-icon:hover .social-hover {
+    bottom: -40px;
+    opacity: 1;
+}
+
+footer .list-unstyled a {
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+footer .list-unstyled a:hover {
+    color: #ff4444 !important;
+    padding-left: 10px;
+}
+
+@media (max-width: 768px) {
+    .social-links {
+        justify-content: center;
+    }
+    
+    .social-hover {
+        display: none;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">FitLife</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="schedule.html">Schedule</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="membership.html">Membership</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="trainers.html">Trainers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-dark text-white py-5 mt-5">
+        <div class="container text-center py-5">
+            <h1 class="display-4">About FitLife Gym</h1>
+            <p class="lead">Your Journey to a Healthier Lifestyle Starts Here</p>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6">
+                    <div class="card story-card">
+                        <img src="images/GymFacility.png" class="card-img-top" alt="FitLife Gym Facility">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="mb-4">Our Story</h2>
+                    <p class="lead mb-4">Founded in 2010, FitLife Gym has been dedicated to helping people transform their lives through fitness. What started as a small local gym has grown into a community of passionate fitness enthusiasts and dedicated professionals.</p>
+                    <div class="mb-4">
+                        <h3>Our Mission</h3>
+                        <p>To inspire and empower individuals to achieve their fitness goals in a supportive and motivating environment.</p>
+                    </div>
+                    <div>
+                        <h3>Our Vision</h3>
+                        <p>To be the leading fitness facility that transforms lives through innovative training programs and exceptional service.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Our Core Values</h2>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="card value-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="value-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h3 class="h4">Passion</h3>
+                            <p class="text-muted">We are passionate about fitness and helping others succeed.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="card value-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="value-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3 class="h4">Community</h3>
+                            <p class="text-muted">Building a supportive community that motivates and inspires.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="card value-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="value-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h3 class="h4">Excellence</h3>
+                            <p class="text-muted">Committed to providing the highest quality service and facilities.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="card value-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="value-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h3 class="h4">Results</h3>
+                            <p class="text-muted">Focused on helping members achieve their fitness goals.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Our Facilities</h2>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="card facility-card border-0 shadow-sm">
+                        <img src="images/cardio_area.png" class="card-img-top" alt="Cardio Area">
+                        <div class="card-body text-center p-4">
+                            <h3 class="h4">Cardio Area</h3>
+                            <p class="text-muted mb-0">State-of-the-art cardio equipment for effective workouts</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card facility-card border-0 shadow-sm">
+                        <img src="images/weight_training.png" class="card-img-top" alt="Weight Training">
+                        <div class="card-body text-center p-4">
+                            <h3 class="h4">Weight Training</h3>
+                            <p class="text-muted mb-0">Comprehensive selection of free weights and machines</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card facility-card border-0 shadow-sm">
+                        <img src="images/group_fitness.png" class="card-img-top" alt="Group Fitness">
+                        <div class="card-body text-center p-4">
+                            <h3 class="h4">Group Fitness</h3>
+                            <p class="text-muted mb-0">Spacious studios for various group fitness classes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="card stat-card h-100 border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="stat-number">10+</div>
+                            <p class="mb-0">Years of Experience</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="card stat-card h-100 border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="stat-number">5000+</div>
+                            <p class="mb-0">Happy Members</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="card stat-card h-100 border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="stat-number">50+</div>
+                            <p class="mb-0">Expert Trainers</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="card stat-card h-100 border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="stat-number">100+</div>
+                            <p class="mb-0">Weekly Classes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Footer -->
+<footer class="bg-dark text-white py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <h3>FitZone</h3>
+                <p>Your premier fitness destination for a healthier lifestyle.</p>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h3>Quick Links</h3>
+                <ul class="list-unstyled">
+                    <li><a href="about.html" class="text-white">About Us</a></li>
+                    <li><a href="schedule.html" class="text-white">Class Schedule</a></li>
+                    <li><a href="membership.html" class="text-white">Membership Plans</a></li>
+                    <li><a href="contact.html" class="text-white">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h3>Contact Info</h3>
+                <p>789 FitZone,<br>
+                    Ahmedabad, Gujarat 380015<br>
+                    Phone: (079) 123-4567<br>
+                    Email: info@fitzone.com</p>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#" class="social-icon" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        <span class="social-hover">Facebook</span>
+                    </a>
+                    <a href="#" class="social-icon" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                        <span class="social-hover">Instagram</span>
+                    </a>
+                    <a href="#" class="social-icon" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                        <span class="social-hover">LinkedIn</span>
+                    </a>
+                    <a href="#" class="social-icon" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span class="social-hover">WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mt-4">
+        <p class="mb-0">&copy; 2025 FitZone. All rights reserved.</p>
+    </div>
+</footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 
